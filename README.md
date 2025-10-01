@@ -71,30 +71,30 @@ O notebook implementa modelos baseados em **RNN**, incluindo variações com **L
 ---
 
 ## 🗺️ Fluxo Visual (Mermaid)
-O diagrama abaixo resume como os componentes interagem e o **passo a passo** do pipeline:
+O diagrama abaixo resume como os componentes interagem e o **passo a passo** do pipeline.  
+> Observação: Para compatibilidade com o renderer do GitHub, os rótulos usam aspas e não utilizam tags HTML como `<br/>`.
 
 ```mermaid
 flowchart TD
-    A[Início] --> B[Carregar CSV<br/>elon_musk_tweets.csv]
-    B --> C[Análise Exploratória & Limpeza<br/>(remoção de links, menções, etc.)]
-    C --> D[Pré-processamento<br/>Tokenização & Sequências]
-    D --> E[Divisão dos Dados<br/>Treino/Validação/Teste]
-    E --> F[Construção do Modelo<br/>TensorFlow/Keras<br/>RNN/LSTM/GRU + Embedding]
-    F --> G[Treinamento<br/>ajuste de épocas e batch]
-    G --> H[Avaliação<br/>métricas e curvas de aprendizado]
-    H --> I[Interpretação & Discussão de Resultados]
-    I --> J[Fim]
+    A["Início"] --> B["Carregar CSV: elon_musk_tweets.csv"]
+    B --> C["Análise exploratória e limpeza (remover links, menções, emojis)"]
+    C --> D["Pré-processamento: tokenização e sequências"]
+    D --> E["Dividir dados: treino / validação / teste"]
+    E --> F["Construir modelo (TensorFlow/Keras): Embedding + RNN/LSTM/GRU"]
+    F --> G["Treinar (épocas, batch size, callbacks)"]
+    G --> H["Avaliar (métricas e curvas de aprendizado)"]
+    H --> I["Interpretar e discutir resultados"]
+    I --> J["Fim"]
 
     subgraph Arquivos
-      X1[Notebook<br/>Redes Neurais Recorrentes.ipynb]
-      X2[Dados<br/>elon_musk_tweets.csv]
-      X3[Dependências<br/>requirements.txt]
+      X1["Notebook: Redes Neurais Recorrentes.ipynb"]
+      X2["Dados: elon_musk_tweets.csv"]
+      X3["Dependências: requirements.txt"]
     end
 
     X1 -. lê .-> X2
     X1 -. usa .-> X3
-    X3 -->|pip install -r| K[pacotes: numpy, pandas, tensorflow]
-    style K fill:#eaf7ff,stroke:#3c7aa6,stroke-width:1px
+    X3 --> K["Instala pacotes: numpy, pandas, tensorflow"]
 ```
 
 ---
@@ -115,3 +115,8 @@ flowchart TD
 ## 👨‍🏫 Contexto Acadêmico
 Este projeto integra a disciplina de **Inteligência Artificial** do Mestrado **SAEG/IFF**.  
 Sinta-se à vontade para adaptar seções de resultados e discussões conforme a evolução do experimento.
+
+---
+
+## 📄 Licença e Uso
+Projeto para fins educacionais/acadêmicos. Verifique direitos de uso do dataset público e cite as fontes quando pertinente.
